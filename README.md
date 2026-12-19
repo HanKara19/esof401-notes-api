@@ -46,7 +46,8 @@ docker compose up -d --build
 | Grafana | http://localhost:3000 (user `admin`, password from `.env`) |
 | Jaeger | http://localhost:16686 |
 
-Generate traffic (normal requests, errors and slow requests):
+Generate traffic (normal requests, 400/404/500 errors and slow requests). After about a minute the
+`HighErrorRate` alert fires in Prometheus:
 
 ```bash
 python scripts/generate_traffic.py 30
